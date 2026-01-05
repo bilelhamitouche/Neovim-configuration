@@ -1,0 +1,45 @@
+return {
+	"mason-org/mason-lspconfig.nvim",
+	dependencies = {
+		"mason-org/mason.nvim",
+	},
+	config = function()
+		require("mason").setup()
+		require("mason-lspconfig").setup({
+			ensure_installed = {
+				"angularls",
+				"astro",
+				"bashls",
+				"clojure_lsp",
+				"clangd",
+				"cssls",
+				"dockerls",
+				"elixirls",
+				"emmet_ls",
+				"gopls",
+				"graphql",
+				"hls",
+				"html",
+				"intelephense",
+				"jdtls",
+				"jsonls",
+				"kotlin_language_server",
+				"lua_ls",
+				"laravel_ls",
+				"marksman",
+				"prismals",
+				"pyright",
+				"ruby_lsp",
+				"rust_analyzer",
+				"sqls",
+				"svelte",
+				"tailwindcss",
+				"vimls",
+				"vue_ls",
+				"vtsls",
+				"yamlls",
+				"zls",
+			},
+		})
+	end,
+}

@@ -5,10 +5,12 @@ return {
 			ensure_installed = {
 				"stylua",
 				"gofumpt",
+				"goimports-reviser",
 				"jq",
 				"ormolu",
 				"rubocop",
 				"cljfmt",
+				"clang-format",
 				"ktfmt",
 				"shfmt",
 				"black",

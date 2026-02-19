@@ -10,7 +10,9 @@ return {
 	},
 	config = function()
 		local cmp = require("cmp")
+		require("cmp_nvim_lsp")
 		local cmp_autopairs = require("nvim-autopairs.completion.cmp")
+		local lspkind = require("lspkind")
 		require("luasnip.loaders.from_vscode").lazy_load()
 		cmp.event:on("confirm_done", cmp_autopairs.on_confirm_done())
 		cmp.setup({
@@ -34,6 +36,17 @@ return {
 				{ name = "buffer" },
 				{ name = "path" },
 			}),
+			formatting = {
+				fields = { "abbr", "icon", "kind", "menu" },
+				format = lspkind.cmp_format({
+					maxwidth = {
+						menu = 50,
+						abbr = 50,
+					},
+					ellipsis_char = "...",
+					show_labelDetails = true,
+				}),
+			},
 		})
 	end,
 }
